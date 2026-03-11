@@ -1,3 +1,4 @@
+from colorama import Fore, Style, init
 tasks = []
 # download tasks from file
 try:
@@ -17,20 +18,25 @@ while True:
     print("5- Edit Task")
     print("6- Exit")
 
-    choice = input("Choose: ")
+    choice = input(Fore.YELLOW + "Choose: " + Style.RESET_ALL)
 
     # Add Task
     if choice == "1":
         task = input("Enter task: ")
         tasks.append("[ ] " + task)
+        print(Fore.GREEN + "Task Added Successfully!")
+
 
     # Show Tasks
     elif choice == "2":
         if len(tasks) == 0:
-            print("No tasks found")
+            print(Fore.RED + "No tasks found")
         else:
             for i, task in enumerate(tasks):
-                print(f"{i+1}- {task}")
+                if "[x]" in task:
+                    print(Fore.GREEN + f"{i+1}- {task}")
+                else:
+                    print(Fore.WHITE + f"{i+1}- {task}")
 
     # Delete Task
     elif choice == "3":
@@ -62,11 +68,8 @@ while True:
 
     # Exit
     elif choice == "6":
-        with open("tasks.txt", "w") as file:
-            for task in tasks:
-                file.write(task + "\n")
-        print("Tasks Saved 👌")
+        print(Fore.BLUE + "Tasks Saved. Goodbye 👋")
         break
 
     else:
-        print("Invalid choice")
+        print(Fore.RED + "Invalid choice")

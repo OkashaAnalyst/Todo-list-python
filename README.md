@@ -54,7 +54,7 @@ python todo.py
 
 - Add task priorities
 - Add deadlines for tasks
-- Add colored terminal output
+- Add colored terminal output [Done]
 - Create a graphical interface (GUI)
 
 ## Author
